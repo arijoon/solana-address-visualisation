@@ -1,0 +1,9 @@
+node_modules/
+.pnpm/
+.pnpm-store/
+dist/
+.vite/
+*.log
+.DS_Store
+.direnv/
+result

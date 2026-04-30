@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solana Account Visualization</title>
+    <style>
+      :root { color-scheme: dark; }
+      html, body {
+        margin: 0; height: 100%; overflow: hidden;
+        background: #0b0d10; color: #e6e8eb;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      #stage { position: absolute; inset: 0; display: block; width: 100vw; height: 100vh; }
+
+      #panel {
+        position: fixed; top: 16px; left: 16px; z-index: 10;
+        display: flex; flex-direction: column; gap: 10px;
+        padding: 14px 16px; min-width: 280px;
+        border-radius: 10px;
+        background: rgba(20, 22, 26, 0.92); backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+      #panel h2 {
+        margin: 0; font-size: 11px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase; color: #9ca3af;
+      }
+      #panel button, #panel input[type="text"] {
+        font: inherit; color: inherit;
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 6px;
+        padding: 8px 12px;
+      }
+      #panel button { background: #1b1e23; cursor: pointer; }
+      #panel button:hover { background: #242830; }
+      #panel input[type="text"] { background: #14171b; }
+      .row { display: flex; gap: 8px; }
+      .row > input { flex: 1; min-width: 0; }
+
+      #status {
+        position: fixed; left: 50%; bottom: 24px;
+        transform: translateX(-50%) translateY(8px);
+        padding: 8px 14px; border-radius: 999px;
+        background: rgba(20, 22, 26, 0.92);
+        border: 1px solid rgba(255,255,255,0.08);
+        font-size: 13px; pointer-events: none;
+        opacity: 0; transition: opacity 0.2s, transform 0.2s;
+      }
+      #status.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      .card-label {
+        pointer-events: auto; user-select: none;
+        text-align: center; padding: 6px 10px; min-width: 200px;
+        font-size: 16px; line-height: 1.35;
+      }
+      .card-label .title { font-weight: 600; }
+      .card-label .pk {
+        font-family: ui-monospace, "SF Mono", monospace;
+        font-size: 13px; opacity: 0.85;
+      }
+      .card-label .sub { font-size: 13px; opacity: 0.7; margin-top: 3px; }
+      .card-label button {
+        margin-top: 8px; font: inherit; font-size: 13px;
+        padding: 4px 10px; cursor: pointer;
+        background: rgba(0,0,0,0.4); color: white;
+        border: 1px solid rgba(255,255,255,0.25); border-radius: 4px;
+      }
+      .card-label button:hover { background: rgba(0,0,0,0.6); }
+
+      .card-label.pending .title,
+      .card-label.pending .pk,
+      .card-label.pending .sub { opacity: 0.55; }
+
+      button.plus {
+        pointer-events: auto;
+        width: 28px; height: 28px; padding: 0;
+        border-radius: 50%; cursor: pointer;
+        font: inherit; font-size: 18px; line-height: 1; font-weight: 600;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(0,0,0,0.55); color: white;
+        border: 1px solid rgba(255,255,255,0.35);
+      }
+      button.plus:hover { background: rgba(0,0,0,0.78); }
+
+      .card-label .balance {
+        margin-top: 3px;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        opacity: 0.95;
+      }
+      .card-label .total {
+        margin-top: 3px;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+
+    <div id="panel">
+      <h2>Solana Accounts</h2>
+      <button id="generateAta" type="button">Generate token address (ATA)</button>
+
+      <h2>Create with seed</h2>
+      <div class="row">
+        <input id="seedInput" type="text" placeholder='e.g. "vault-1"' />
+        <button id="createSeed" type="button">Create</button>
+      </div>
+    </div>
+
+    <div id="status"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
